@@ -1,0 +1,388 @@
+
+/* ===============================
+ ESTILOS SOLO PARA CHECKLIST BP
+================================= */
+
+.bp-shell {
+  --bp-bg1: #f3f6fb;
+  --bp-bg2: #e7eef7;
+
+  --bp-card: #ffffff;
+  --bp-shadow: 0 18px 40px rgba(15, 23, 42, 0.10);
+
+  --bp-yellow1: #f6c21a;
+  --bp-yellow2: #d79b00;
+
+  --bp-blue1: #2f5586;
+  --bp-blue2: #1f3f6d;
+
+  --bp-line: #e6ebf2;
+  --bp-text: #1f2937;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--bp-text);
+
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+  background: linear-gradient(180deg, var(--bp-bg1), var(--bp-bg2));
+}
+
+.bp-shell * {
+  box-sizing: border-box;
+}
+
+/* Tarjeta principal */
+.bp-card {
+  width: min(920px, 100%);
+  background: var(--bp-card);
+  border-radius: 22px;
+  box-shadow: var(--bp-shadow);
+  padding: 22px 22px 26px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+/* Barra amarilla (logo) */
+.bp-topbar {
+  background: linear-gradient(90deg, var(--bp-yellow2), var(--bp-yellow1));
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+}
+
+.bp-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #0b2a4a;
+  font-weight: 800;
+}
+
+.bp-brand__mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.55);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 2px rgba(11, 42, 74, 0.08);
+}
+
+.bp-brand__text {
+  line-height: 1.05;
+}
+
+.bp-brand__name {
+  letter-spacing: 0.5px;
+}
+
+/* Barra azul (título) */
+.bp-titlebar {
+  margin-top: 14px;
+  background: linear-gradient(180deg, var(--bp-blue1), var(--bp-blue2));
+  border-radius: 12px;
+  padding: 18px 16px;
+  box-shadow: 0 10px 22px rgba(2, 8, 23, 0.18);
+}
+
+.bp-titlebar h1 {
+  margin: 0;
+  text-align: center;
+  color: #f1ede4;
+  font-size: 26px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+/* Aviso */
+.bp-notice {
+  margin-top: 14px;
+  background: linear-gradient(180deg, #fff3d9, #fde7bf);
+  border: 1px solid #f6d79a;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  box-shadow: 0 6px 16px rgba(2, 8, 23, 0.06);
+}
+
+.bp-notice__icon {
+  font-size: 18px;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.bp-notice__text {
+  font-size: 14.5px;
+  color: #3b3b3b;
+}
+
+/* Menú */
+.bp-menu {
+  margin-top: 16px;
+}
+
+/* Acordeón estilo “lista” */
+.bp-accordion {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--bp-line);
+  background: linear-gradient(180deg, #fbfdff, #eef3f9);
+  box-shadow: 0 6px 14px rgba(2, 8, 23, 0.06);
+}
+
+.bp-accordion + .bp-accordion {
+  margin-top: 12px;
+}
+
+.bp-accordion__summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 16px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 800;
+  color: #2a3f5f;
+  letter-spacing: 0.2px;
+}
+
+/* Quita el marcador default */
+.bp-accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Triángulo amarillo */
+.bp-accordion__summary::after {
+  content: "▶";
+  font-size: 16px;
+  color: #d7a100;
+  opacity: 0.95;
+  transform: translateY(1px);
+  transition: transform 0.15s ease;
+}
+
+.bp-accordion[open] .bp-accordion__summary::after {
+  transform: rotate(90deg) translateX(1px);
+}
+
+.bp-accordion__content {
+  padding: 16px;
+  border-top: 1px solid rgba(230, 235, 242, 0.9);
+  background: #ffffff;
+}
+
+/* ===============================
+   ✅ Estilos de tus inputs SOLO dentro de BP
+================================= */
+
+.bp-shell .form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.bp-shell label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.bp-shell input,
+.bp-shell select,
+.bp-shell textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #dcdfe6;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  background: #fff;
+}
+
+.bp-shell textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.bp-shell input:focus,
+.bp-shell select:focus,
+.bp-shell textarea:focus {
+  border-color: #0056b3;
+  box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.10);
+  outline: none;
+}
+
+/* Mensajes (compatibles con tu lógica) */
+.bp-shell .hidden { display: none; }
+
+.bp-shell .mensaje {
+  background-color: #fff3cd;
+  border-left: 5px solid #ff9800;
+  padding: 16px;
+  margin: 12px 0 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #856404;
+}
+
+.bp-shell .mensaje-success {
+  background-color: #d4edda;
+  border-left: 5px solid #28a745;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #155724;
+}
+
+/* Repeatables (tus tablas de filas) */
+.bp-shell .repeatable {
+  margin-bottom: 25px;
+}
+
+.bp-shell .row-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 44px;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+  background: #f8f9fb;
+  padding: 12px;
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+
+.bp-shell .row-grid:hover {
+  background: #f1f4f9;
+}
+
+.bp-shell .row-grid.header {
+  font-weight: bold;
+  background: transparent;
+  padding: 0;
+}
+
+/* Botones internos de filas */
+.bp-shell .btn-secondary {
+  background: #e9ecef;
+  border: 1px solid #cfd4da;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  width: fit-content;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.bp-shell .btn-secondary:hover {
+  background: #dde2e6;
+  transform: translateY(-1px);
+}
+
+.bp-shell .btn-danger {
+  background: #dc3545;
+  color: white;
+  border: none;
+  height: 38px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.bp-shell .btn-danger:hover {
+  background: #c82333;
+  transform: scale(1.03);
+}
+
+.bp-shell .add-row-btn {
+  width: auto;
+  padding: 10px 18px;
+  font-size: 14px;
+  border-radius: 10px;
+  background: #e5e7eb;
+  color: #374151;
+  font-weight: 700;
+  margin-top: 10px;
+  box-shadow: none;
+  border: 1px solid #d1d5db;
+}
+
+.bp-shell .add-row-btn:hover {
+  background: #d1d5db;
+}
+
+/* Botonera inferior como la foto */
+.bp-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.bp-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 16px;
+  box-shadow: 0 10px 18px rgba(2, 8, 23, 0.12);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.bp-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 22px rgba(2, 8, 23, 0.16);
+}
+
+.bp-btn--back {
+  background: linear-gradient(180deg, #f7f7f7, #eaeaea);
+  color: #334155;
+  border: 1px solid #d8dee7;
+}
+
+.bp-btn--send {
+  background: linear-gradient(90deg, var(--bp-yellow2), var(--bp-yellow1));
+  color: #0b2a4a;
+  border: 1px solid rgba(11, 42, 74, 0.12);
+}
+
+.bp-btn__icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .bp-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .bp-titlebar h1 {
+    font-size: 20px;
+  }
+
+  .bp-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .bp-shell .row-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bp-shell .btn-danger {
+    width: 100%;
+  }
+}

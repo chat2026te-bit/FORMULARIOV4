@@ -1,0 +1,333 @@
+/* =========================================================
+   ✅ TEMA TCS (NEGRO + GRIS) - Encapsulado
+   Solo afecta dentro de body.tcs-shell
+========================================================= */
+
+.tcs-shell {
+  --tcs-bg1: #f3f4f6;
+  --tcs-bg2: #e5e7eb;
+
+  --tcs-card: #ffffff;
+  --tcs-shadow: 0 18px 40px rgba(17, 24, 39, 0.12);
+
+  --tcs-black1: #111827;
+  --tcs-black2: #0b1220;
+
+  --tcs-gray1: #f8fafc;
+  --tcs-gray2: #eef2f7;
+  --tcs-line: #e5e7eb;
+
+  --tcs-text: #111827;
+  --tcs-muted: #6b7280;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--tcs-text);
+
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+  background: linear-gradient(180deg, var(--tcs-bg1), var(--tcs-bg2));
+}
+
+.tcs-shell * { box-sizing: border-box; }
+
+/* Tarjeta principal */
+.tcs-card {
+  width: min(980px, 100%);
+  background: var(--tcs-card);
+  border-radius: 22px;
+  box-shadow: var(--tcs-shadow);
+  padding: 22px 22px 26px;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+}
+
+/* Barra superior */
+.tcs-topbar {
+  background: linear-gradient(90deg, var(--tcs-black1), var(--tcs-black2));
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+}
+
+.tcs-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.tcs-brand__mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.10);
+  letter-spacing: 1px;
+}
+
+.tcs-brand__text { line-height: 1.05; }
+.tcs-brand__name { letter-spacing: 0.5px; }
+.tcs-brand__sub { font-weight: 600; opacity: 0.9; font-size: 12px; }
+
+/* Barra título */
+.tcs-titlebar {
+  margin-top: 14px;
+  background: linear-gradient(180deg, #111827, #1f2937);
+  border-radius: 12px;
+  padding: 18px 16px;
+  box-shadow: 0 10px 22px rgba(2, 8, 23, 0.18);
+}
+
+.tcs-titlebar h1 {
+  margin: 0;
+  text-align: center;
+  color: #f9fafb;
+  font-size: 26px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+/* Aviso */
+.tcs-notice {
+  margin-top: 14px;
+  background: linear-gradient(180deg, #f9fafb, #f3f4f6);
+  border: 1px solid var(--tcs-line);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  box-shadow: 0 6px 16px rgba(2, 8, 23, 0.06);
+}
+
+.tcs-notice__icon { font-size: 18px; line-height: 1; margin-top: 2px; }
+.tcs-notice__text { font-size: 14.5px; color: #111827; }
+
+/* Acordeón estilo “lista” */
+.tcs-accordion {
+  margin-top: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--tcs-line);
+  background: linear-gradient(180deg, #fbfdff, #eef2f7);
+  box-shadow: 0 6px 14px rgba(2, 8, 23, 0.06);
+}
+
+.tcs-accordion + .tcs-accordion { margin-top: 12px; }
+
+.tcs-accordion__summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 16px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: 0.2px;
+}
+
+.tcs-accordion__summary::-webkit-details-marker { display: none; }
+
+/* Triángulo oscuro */
+.tcs-accordion__summary::after {
+  content: "▶";
+  font-size: 16px;
+  color: #111827;
+  opacity: 0.75;
+  transform: translateY(1px);
+  transition: transform 0.15s ease;
+}
+
+.tcs-accordion[open] .tcs-accordion__summary::after {
+  transform: rotate(90deg) translateX(1px);
+}
+
+.tcs-accordion__content {
+  padding: 16px;
+  border-top: 1px solid rgba(229, 231, 235, 0.95);
+  background: #ffffff;
+}
+
+/* Inputs SOLO en TCS */
+.tcs-shell .form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tcs-shell label {
+  font-weight: 650;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #111827;
+}
+
+.tcs-shell input,
+.tcs-shell select,
+.tcs-shell textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  background: #fff;
+  color: #111827;
+}
+
+.tcs-shell textarea { resize: vertical; min-height: 80px; }
+
+.tcs-shell input:focus,
+.tcs-shell select:focus,
+.tcs-shell textarea:focus {
+  border-color: #111827;
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.10);
+  outline: none;
+}
+
+/* Mensajes (compatibles con tu lógica .mensaje / .mensaje-success) */
+.tcs-shell .hidden { display: none; }
+
+.tcs-shell .mensaje {
+  background: #f3f4f6;
+  border-left: 5px solid #111827;
+  padding: 16px;
+  margin: 12px 0 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #111827;
+}
+
+.tcs-shell .mensaje-success {
+  background: #ecfdf5;
+  border-left: 5px solid #065f46;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #065f46;
+}
+
+.tcs-shell .tcs-warning {
+  background: #fff7ed;
+  border-left-color: #9a3412;
+  color: #7c2d12;
+}
+
+/* Repeatables */
+.tcs-shell .repeatable { margin-bottom: 25px; }
+
+.tcs-shell .row-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 44px;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 12px;
+  transition: 0.2s ease;
+  border: 1px solid rgba(229, 231, 235, 0.9);
+}
+
+.tcs-shell .row-grid:hover { background: #f3f4f6; }
+
+.tcs-shell .row-grid.header {
+  font-weight: 800;
+  background: transparent;
+  padding: 0;
+  border: none;
+}
+
+/* Botones internos */
+.tcs-shell .btn-secondary {
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  width: fit-content;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.2s ease;
+  color: #111827;
+}
+
+.tcs-shell .btn-secondary:hover {
+  background: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+.tcs-shell .btn-danger {
+  background: #111827;
+  color: white;
+  border: none;
+  height: 38px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.tcs-shell .btn-danger:hover {
+  background: #0b1220;
+  transform: scale(1.03);
+}
+
+/* Botonera inferior estilo foto */
+.tcs-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.tcs-btn {
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 16px;
+  box-shadow: 0 10px 18px rgba(2, 8, 23, 0.12);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tcs-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 22px rgba(2, 8, 23, 0.16);
+}
+
+.tcs-btn--back {
+  background: linear-gradient(180deg, #f9fafb, #eef2f7);
+  color: #111827;
+  border: 1px solid #d1d5db;
+}
+
+.tcs-btn--send {
+  background: linear-gradient(180deg, #111827, #1f2937);
+  color: #f9fafb;
+  border: 1px solid rgba(17, 24, 39, 0.25);
+}
+
+.tcs-btn__icon { font-size: 18px; line-height: 1; }
+
+/* Responsive */
+@media (max-width: 720px) {
+  .tcs-card { padding: 16px; border-radius: 18px; }
+  .tcs-titlebar h1 { font-size: 20px; }
+  .tcs-actions { grid-template-columns: 1fr; }
+  .tcs-shell .row-grid { grid-template-columns: 1fr; }
+  .tcs-shell .btn-danger { width: 100%; }
+}

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checklist Gestión de Cambios BP</title>
+    <link rel="stylesheet" href="stylesBP.css" />
+</head>
+
+<body>
+
+    <!--  Encapsulador: todo el estilo de este diseño SOLO afecta dentro de bp-shell -->
+    <main class="bp-shell">
+        <section class="bp-card">
+
+            <!-- Barra azul con título -->
+            <div class="bp-titlebar">
+                <h1>CHECKLIST GESTIÓN DE CAMBIOS BP</h1>
+            </div>
+
+            <!-- Aviso -->
+            <div class="bp-notice">
+                <span class="bp-notice__icon">📌</span>
+                <div class="bp-notice__text">
+                    <strong>IMPORTANTE:</strong> Complete el formulario <strong>en orden consecutivo.</strong> No omita
+                    secciones.
+                </div>
+            </div>
+
+            <!-- Formulario -->
+            <form id="cambiosForm" class="bp-menu">
+
+                <!-- =======================
+          1) INFORMACIÓN PERSONAL
+        ======================== -->
+                <details class="bp-accordion accordion" open>
+                    <summary class="bp-accordion__summary">
+                        <span>1. INFORMACIÓN PERSONAL</span>
+                    </summary>
+
+                    <div class="bp-accordion__content accordion__content">
+
+                        <div class="form-group">
+                            <label>Ultimatix:</label>
+                            <input type="text" name="ultimatix" id="ultimatix" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Nombres completos (Apellidos y Nombres):</label>
+                            <input type="text" name="nombresCompletos" id="nombresCompletos" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Correo corporativo:</label>
+                            <input type="email" name="correoCorporativo" id="correoCorporativo" required>
+                        </div>
+
+                    </div>
+                </details>
+
+                <!-- =======================
+          2) CONTROL DE CAMBIOS
+        ======================== -->
+                <details class="bp-accordion accordion">
+                    <summary class="bp-accordion__summary">
+                        <span>2. CONTROL DE CAMBIOS</span>
+                    </summary>
+
+                    <div class="bp-accordion__content accordion__content">
+
+                        <div class="form-group">
+                            <label>Nº de Control de Cambios:</label>
+                            <input type="text" name="numeroCambio" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Elija el entorno para despliegue:</label>
+                            <select name="entorno" id="entorno">
+                                <option value="">Seleccione</option>
+                                <option value="PROD">PROD</option>
+                                <option value="TEST">TEST</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group hidden" id="ccTestGroup">
+                            <label>Detalle el CC de Test:</label>
+                            <input type="text" name="ccTest">
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿El CI corresponde al entorno elegido del control?</label>
+                            <select name="ciCorrecto" id="ciCorrecto">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div id="mensajeCI" class="mensaje hidden">
+                            ⚠ Notificar al dueño del CC que la Certificación se encuentra
+                            <strong>"En corrección"</strong>, hasta que se realice la actualización del CI
+                            correspondiente.
+                        </div>
+
+                        <div class="form-group">
+                            <label>Detalle los CIs del control:</label>
+                            <textarea name="detalleCI"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿Los CIs del control son críticos?</label>
+                            <select name="ciCritico">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Seleccione el proveedor de servicio del control:</label>
+                            <select name="proveedorServicio" id="proveedorServicio" required>
+                                <option value="">Seleccione una opción</option>
+                                <option value="TCS">TCS</option>
+                                <option value="BP">Banco Pichincha</option>
+                                <option value="BRAVCO">BRAVCO</option>
+                                <option value="NTTDATA">NTTDATA</option>
+                                <option value="OTROS">OTROS</option>
+                            </select>
+                        </div>
+
+                        <!-- oculto por defecto -->
+                        <div class="form-group hidden" id="proveedorSolicitanteGroup">
+                            <label>Detalle el proveedor solicitante del control:</label>
+                            <input type="text" name="proveedorSolicitante" id="proveedorSolicitante">
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿La descripción del control cuenta con formato TCS?</label>
+                            <select name="formatoTCS">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Detalle la descripción del control:</label>
+                            <textarea name="descripcion"></textarea>
+                        </div>
+
+                    </div>
+                </details>
+
+                <!-- =======================
+          3) FECHA GLOBAL
+        ======================== -->
+                <details class="bp-accordion accordion">
+                    <summary class="bp-accordion__summary">
+                        <span>3. FECHA GLOBAL</span>
+                    </summary>
+
+                    <div class="bp-accordion__content accordion__content">
+
+                        <div class="form-group">
+                            <label>Fecha inicio del cambio:</label>
+                            <input type="datetime-local" name="fechaInicio">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Fecha fin del cambio:</label>
+                            <input type="datetime-local" name="fechaFin">
+                        </div>
+
+                    </div>
+                </details>
+
+                <!-- =======================
+          4) CERTIFICACIÓN DE TAREAS
+        ======================== -->
+                <details class="bp-accordion accordion">
+                    <summary class="bp-accordion__summary">
+                        <span>4. CERTIFICACIÓN DE TAREAS</span>
+                    </summary>
+
+                    <div class="bp-accordion__content accordion__content">
+
+                        <div class="form-group">
+                            <label>¿Las fechas/ horarios de despliegue de actividades/ tareas están dentro de la ventana
+                                de trabajo del
+                                CCambios?</label>
+                            <select name="ventanaCambio" id="ventanaCambio">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group hidden" id="fechasActividades">
+                            <label>Detalle la fecha de inicio de actividades/tareas registrada:</label>
+                            <input type="datetime-local" name="fechaInicioActividad">
+
+                            <label style="margin-top:10px;">Detalle la fecha de fin de actividades/tareas
+                                registrada:</label>
+                            <input type="datetime-local" name="fechaFinActividad">
+                        </div>
+
+                        <div id="notaVentanaCambio" class="mensaje hidden">
+                            ⚠ Informar mediante SN al dueño del CC que la Certificación se encuentra
+                            <strong>"En corrección"</strong>, hasta que se realice la modificación de fechas/horarios
+                            requerida.
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿Considera que el tiempo de ejecución de las actividades de "Implementación" es el
+                                adecuado?</label>
+                            <select name="tiempoAdecuado" id="tiempoAdecuado">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div id="notaTiempo" class="mensaje hidden">
+                            ⚠ Detalle la razón y notifique por SN al dueño del CC y la Certificación se encuentra
+                            <strong>"En corrección"</strong>.
+                        </div>
+
+                        <div class="form-group hidden" id="razonTiempo">
+                            <label>Detalle la razón:</label>
+                            <textarea name="detalleRazon"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿Las actividades de Implementación tiene asignado el grupo resolutor
+                                correcto?</label>
+                            <select name="grupoResolutor" id="grupoResolutor">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div id="notaGrupoResolutor" class="mensaje hidden">
+                            ⚠ Notifique por SN al dueño del CC y la Certificación se encuentra <strong>"En
+                                corrección"</strong>.
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿Aplica tarea de "Reinicios" dentro del presente control?</label>
+                            <select name="aplicaReinicios" id="aplicaReinicios">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group hidden" id="razonNoReiniciosGroup">
+                            <label>Detalle la razón:</label>
+                            <textarea name="razonNoReinicios" id="razonNoReinicios"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿El tiempo de ejecución de las actividades de "Reinicios" es el adecuado?</label>
+                            <select name="tiempoReiniciosAdecuado" id="tiempoReiniciosAdecuado">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div id="notaTiempoReinicios" class="mensaje hidden">
+                            ⚠ Detalle el tiempo necesario y notifique por SN al dueño del CC y la Certificación se
+                            encuentra <strong>"En corrección"</strong>.
+                        </div>
+
+                        <div id="notaMinimoReinicios" class="mensaje hidden">
+                            <strong>NOTA:</strong> Recuerda que el tiempo NO es menor a 10 minutos.
+                        </div>
+
+                        <div class="form-group hidden" id="detalleTiempoReiniciosGroup">
+                            <label>Detalle el tiempo necesario:</label>
+                            <input type="text" name="tiempoNecesarioReinicios" id="tiempoNecesarioReinicios"
+                                placeholder="Ej: 1 hora">
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿El tiempo de ejecución de las actividades de "Roll back" es el adecuado?</label>
+                            <select name="tiempoRollbackAdecuado" id="tiempoRollbackAdecuado">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div id="notaTiempoRollback" class="mensaje hidden">
+                            ⚠ Detalle el tiempo necesario y notifique por SN al dueño del CC y la Certificación se
+                            encuentra <strong>"En corrección"</strong>.
+                        </div>
+
+                        <div id="notaMinimoRollback" class="mensaje hidden">
+                            <strong>NOTA:</strong> Recuerda que el tiempo NO es menor a 10 minutos.
+                        </div>
+
+                        <div class="form-group hidden" id="detalleTiempoRollbackGroup">
+                            <label>Detalle el tiempo necesario:</label>
+                            <input type="text" name="tiempoNecesarioRollback" id="tiempoNecesarioRollback"
+                                placeholder="Ej: 1 hora">
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿Están incluidos todos los grupos resolutores requeridos para cubrir el alcance del
+                                control?</label>
+                            <select name="gruposIncluidos" id="gruposIncluidos">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div id="notaGruposFaltantes" class="mensaje hidden">
+                            <strong>NOTA:</strong> Notifique por SN al dueño del CC y la Certificación se encuentra
+                            <strong>"En corrección"</strong>.
+                        </div>
+
+                        <div class="repeatable" id="detalleGruposFaltantesGroup">
+                            <div class="row-grid header">
+                                <div>Grupo resolutor</div>
+                                <div>Personal asignado</div>
+                                <div></div>
+                            </div>
+
+                            <div class="row-grid row">
+                                <input type="text" name="faltante_grupo[]" placeholder="Ej: TEC_TCS_WINTEL">
+                                <input type="text" name="faltante_personal[]" placeholder="Ej: David Rodriguez">
+                                <button type="button" class="btn-danger remove-row"
+                                    aria-label="Eliminar fila">✕</button>
+                            </div>
+
+                            <button type="button" class="btn-secondary add-row-btn">+ Agregar fila</button>
+                        </div>
+
+                    </div>
+                </details>
+
+                <!-- =======================
+          5) PERSONAL ASIGNADO
+        ======================== -->
+                <details class="bp-accordion accordion">
+                    <summary class="bp-accordion__summary">
+                        <span>5. PERSONAL ASIGNADO</span>
+                    </summary>
+
+                    <div class="bp-accordion__content accordion__content">
+
+                        <label>Detalle nombre del grupo resolutor asignado para Certificación de tareas TCS</label>
+                        <br><br>
+
+                        <div class="repeatable" id="certificacionRows">
+                            <div class="row-grid header">
+                                <div>Grupo resolutor</div>
+                                <div>Personal asignado</div>
+                                <div></div>
+                            </div>
+
+                            <div class="row-grid row">
+                                <input type="text" name="cert_grupo[]" placeholder="Ej: TEC_TCS_WINTEL">
+                                <input type="text" name="cert_personal[]" placeholder="Ej: David Rodriguez">
+                                <button type="button" class="btn-danger remove-row"
+                                    aria-label="Eliminar fila">✕</button>
+                            </div>
+
+                            <button type="button" class="btn-secondary add-row-btn">+ Agregar fila</button>
+                        </div>
+
+                        <label>Detalle nombre del grupo resolutor y personal asignado para Ejecución de tareas
+                            TCS</label>
+                        <br><br>
+
+                        <div class="repeatable" id="ejecucionRows">
+                            <div class="row-grid header">
+                                <div>Grupo resolutor</div>
+                                <div>Personal asignado</div>
+                                <div></div>
+                            </div>
+
+                            <div class="row-grid row">
+                                <input type="text" name="ejec_grupo[]" placeholder="Ej: TCS_DLVY_STORAGE">
+                                <input type="text" name="ejec_personal[]" placeholder="Ej: Nestor Morales">
+                                <button type="button" class="btn-danger remove-row"
+                                    aria-label="Eliminar fila">✕</button>
+                            </div>
+
+                            <button type="button" class="btn-secondary add-row-btn">+ Agregar fila</button>
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿Las actividades cumplen con el detalle técnico requerido para cubrir el alcance del
+                                control?</label>
+                            <select name="cumpleDetalleTecnico" id="cumpleDetalleTecnico">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div id="notaDetalleTecnicoSI" class="mensaje-success hidden">
+                            ✅ <strong>ACCIÓN:</strong> Puede certificar las tareas del CCambios.
+                        </div>
+
+                        <div id="notaDetalleTecnicoNO" class="mensaje hidden">
+                            <strong>ACCIÓN:</strong> Elegir en la opción de certificación <strong>"En
+                                corrección"</strong> y detallar novedades.
+                        </div>
+
+                    </div>
+                </details>
+
+                <!-- =======================
+          6) IMPLEMENTACIÓN
+        ======================== -->
+                <details class="bp-accordion accordion">
+                    <summary class="bp-accordion__summary">
+                        <span>6. IMPLEMENTACIÓN</span>
+                    </summary>
+
+                    <div class="bp-accordion__content accordion__content">
+
+                        <div class="form-group">
+                            <label>¿Para el despliegue se encuentra creada una sala de Teams y se encuentra presente el
+                                dueño del CC y el personal técnico asignado?</label>
+                            <select name="implTeamsSala" id="implTeamsSala">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿Se levantó línea base, previa ejecución del presente CC?</label>
+                            <select name="implLineaBase" id="implLineaBase">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Detalle los ítems contemplados como levantamiento de la línea base:</label>
+
+                            <div class="repeatable" id="lineaBaseItems">
+                                <div class="row-grid header">
+                                    <div>Ítem</div>
+                                    <div>Detalle</div>
+                                    <div></div>
+                                </div>
+
+                                <div class="row-grid row">
+                                    <input type="text" name="lb_item[]" value="Infraestructura" readonly>
+                                    <input type="text" name="lb_detalle[]" placeholder="Detalle...">
+                                    <div></div>
+                                </div>
+
+                                <div class="row-grid row">
+                                    <input type="text" name="lb_item[]" value="Aplicaciones" readonly>
+                                    <input type="text" name="lb_detalle[]" placeholder="Detalle...">
+                                    <div></div>
+                                </div>
+
+                                <div class="row-grid row">
+                                    <input type="text" name="lb_item[]" value="Dynatrace" readonly>
+                                    <input type="text" name="lb_detalle[]" placeholder="Detalle...">
+                                    <div></div>
+                                </div>
+
+                                <div class="row-grid row">
+                                    <input type="text" name="lb_item[]" value="Otros" readonly>
+                                    <input type="text" name="lb_detalle[]" placeholder="Detalle...">
+                                    <div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿Adjuntó al presente CC, la evidencia de la línea base levantada?</label>
+                            <select name="implEvidenciaLineaBase" id="implEvidenciaLineaBase">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿Las tareas de implementación ejecutadas, fueron las identificadas
+                                inicialmente?</label>
+                            <select name="implTareasIdentificadas" id="implTareasIdentificadas">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group hidden" id="implTareasNoIdentificadasGroup">
+                            <label><strong>Detalle las actividades no identificadas dentro del CC:</strong></label>
+                            <br><br>
+
+                            <div class="repeatable" id="implTareasNoIdentificadasRows">
+                                <div class="row-grid header">
+                                    <div>Grupo resolutor</div>
+                                    <div>Actividad</div>
+                                    <div></div>
+                                </div>
+
+                                <div class="row-grid row">
+                                    <input type="text" name="impl_grupo[]" placeholder="Ej: TEC_TCS_WINTEL">
+                                    <input type="text" name="impl_actividad[]"
+                                        placeholder="Ej: Snapshot servidor: TST2345">
+                                    <button type="button" class="btn-danger remove-row"
+                                        aria-label="Eliminar fila">✕</button>
+                                </div>
+
+                                <button type="button" class="btn-secondary add-row-btn">+ Agregar fila</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿Se notificó al dueño del CC para que él realice la incorporación de actividades
+                                adicionales al CC con Gestión de Cambios BP?</label>
+                            <select name="implNotificoDuenoCC" id="implNotificoDuenoCC">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group hidden" id="implNombreDuenoGroup">
+                            <label>Confirme el nombre del dueño del CCambios</label>
+                            <input type="text" name="implNombreDuenoCC" id="implNombreDuenoCC"
+                                placeholder="Ej: Pablo Sarsoza">
+                        </div>
+
+                    </div>
+                </details>
+
+                <!-- =======================
+          7) POST IMPLEMENTACIÓN
+        ======================== -->
+                <details class="bp-accordion accordion">
+                    <summary class="bp-accordion__summary">
+                        <span>7. POST IMPLEMENTACIÓN</span>
+                    </summary>
+
+                    <div class="bp-accordion__content accordion__content">
+
+                        <div class="form-group">
+                            <label>¿Confirmó el estado de salud de los componentes afectados luego de la ejecución del
+                                presente CC?</label>
+                            <select name="postSaludComponentes" id="postSaludComponentes">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Detalle los ítems contemplados como levantamiento de la línea base:</label>
+
+                            <div class="repeatable" id="postSaludItems">
+                                <div class="row-grid header">
+                                    <div>Ítem</div>
+                                    <div>Detalle</div>
+                                    <div></div>
+                                </div>
+
+                                <div class="row-grid row">
+                                    <input type="text" name="post_item[]" value="Infraestructura" readonly>
+                                    <input type="text" name="post_detalle[]" placeholder="Detalle...">
+                                    <div></div>
+                                </div>
+
+                                <div class="row-grid row">
+                                    <input type="text" name="post_item[]" value="Aplicaciones" readonly>
+                                    <input type="text" name="post_detalle[]" placeholder="Detalle...">
+                                    <div></div>
+                                </div>
+
+                                <div class="row-grid row">
+                                    <input type="text" name="post_item[]" value="Dynatrace" readonly>
+                                    <input type="text" name="post_detalle[]" placeholder="Detalle...">
+                                    <div></div>
+                                </div>
+
+                                <div class="row-grid row">
+                                    <input type="text" name="post_item[]" value="Otros" readonly>
+                                    <input type="text" name="post_detalle[]" placeholder="Detalle...">
+                                    <div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿Se realizaron pruebas funcionales como parte del plan de pruebas post
+                                implementación?</label>
+                            <select name="postPruebasFuncionales" id="postPruebasFuncionales">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group hidden" id="postPruebasSIGroup">
+                            <label>Detalle de forma general, las pruebas funcionales realizadas por parte de QA
+                                BP:</label>
+                            <input type="text" name="postDetallePruebas" placeholder="Ej: Ingreso Banca móvil">
+
+                            <br><br>
+
+                            <label>Confirme el nombre del personal de QA BP asignado:</label>
+                            <input type="text" name="postNombreQA" placeholder="Ej: Ingrid Charro">
+
+                            <br><br>
+
+                            <label>¿Adjuntó al presente CC, la evidencia de pruebas funcionales realizadas por parte de
+                                QA BP?</label>
+                            <select name="postEvidenciaPruebas" id="postEvidenciaPruebas">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group hidden" id="postEvidenciaPruebasNoGroup">
+                            <label>Detalle la razón por la cual no se realizaron pruebas funcionales.</label>
+                            <textarea name="postRazonNoPruebas" placeholder="Detalle la razón..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿Adjuntó al presente CC, la evidencia de ejecución de tareas de
+                                implementación?</label>
+                            <select name="postEvidenciaImplementacion" id="postEvidenciaImplementacion">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div id="postRecuerdeEvidenciasImpl" class="mensaje hidden">
+                            <strong>RECUERDE:</strong> Es necesario subir todas las evidencias dentro de las tareas de
+                            Implementación y post implementación.
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿Adjuntó las evidencias del presente CC en las tareas Post implementación para el
+                                cierre del CC?</label>
+                            <select name="postEvidenciasCierre" id="postEvidenciasCierre">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>¿El control se encuentra en fase de Cierre?</label>
+                            <select name="postFaseCierre" id="postFaseCierre">
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+
+                        <div id="postAccionNoCierre" class="mensaje hidden">
+                            <strong>ACCIÓN:</strong> Realice las gestiones necesarias para que el presente CC avance de
+                            fase.
+                        </div>
+
+                    </div>
+                </details>
+
+                <!-- Botones  -->
+                <div class="bp-actions">
+                    <button type="button" id="btnBack" class="bp-btn bp-btn--back">
+                        <span class="bp-btn__icon">←</span>
+                        <span>ATRÁS</span>
+                    </button>
+
+                    <button type="submit" class="bp-btn bp-btn--send">
+                        <span class="bp-btn__icon"></span>
+                        <span>ENVIAR</span>
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+    </main>
+
+    <script src="scriptBP.js"></script>
+</body>
+
+</html>
