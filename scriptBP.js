@@ -1,6 +1,8 @@
-
 /** Bandera para evitar auto-abrir acordeones durante la carga inicial */
 let isInit = true;
+
+/** URL del trigger HTTP de Power Automate */
+const FLOW_URL = "https://defaultf5b0d68214974db09019660035554e.72.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/80da7349d3d44388bec6b40ebe798add/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=DcsGxs7rYJ-I00YVAte1EOkw7Tqc-s84xZxZSCaiB54";
 
 /* ============================================================
    1) Helpers
@@ -55,6 +57,68 @@ function createRow(nameGrupo, namePersonal) {
 }
 
 /* ============================================================
+   1.1) Helpers para enviar a Power Automate
+============================================================ */
+
+/** Convierte el form completo a objeto (soporta name="algo[]" como arrays) */
+function formToObject(form) {
+  const fd = new FormData(form);
+  const obj = {};
+
+  for (const [key, valueRaw] of fd.entries()) {
+    const value = (valueRaw ?? "").toString().trim();
+
+    if (key.endsWith("[]")) {
+      const k = key.slice(0, -2);
+      if (!obj[k]) obj[k] = [];
+      obj[k].push(value);
+    } else {
+      if (obj[key] !== undefined) {
+        if (!Array.isArray(obj[key])) obj[key] = [obj[key]];
+        obj[key].push(value);
+      } else {
+        obj[key] = value;
+      }
+    }
+  }
+
+  return obj;
+}
+
+/** Une dos arrays paralelos en lista de objetos: [{grupo, personal}, ...] */
+function zipToObjects(a = [], b = [], aKey, bKey) {
+  const out = [];
+  const len = Math.max(a.length, b.length);
+  for (let i = 0; i < len; i++) {
+    const va = (a[i] ?? "").toString().trim();
+    const vb = (b[i] ?? "").toString().trim();
+    if (!va && !vb) continue;
+    out.push({ [aKey]: va, [bKey]: vb });
+  }
+  return out;
+}
+
+/** Une item/detalle (ej: linea base) */
+function zipItemsDetails(items = [], details = [], itemKey, detailKey) {
+  const out = [];
+  const len = Math.max(items.length, details.length);
+  for (let i = 0; i < len; i++) {
+    const it = (items[i] ?? "").toString().trim();
+    const det = (details[i] ?? "").toString().trim();
+    if (!it && !det) continue;
+    out.push({ [itemKey]: it, [detailKey]: det });
+  }
+  return out;
+}
+
+/** Convierte datetime-local a ISO (si viene vacío, devuelve "") */
+function toISO(dtLocal) {
+  if (!dtLocal) return "";
+  const d = new Date(dtLocal);
+  return isNaN(d.getTime()) ? "" : d.toISOString();
+}
+
+/* ============================================================
    2) Inicialización principal
 ============================================================ */
 document.addEventListener("DOMContentLoaded", () => {
@@ -62,7 +126,6 @@ document.addEventListener("DOMContentLoaded", () => {
   closeAllAccordions();
 
   // 2.2) Botón ATRÁS -> index.html
-  // (Asegúrate de que el botón tenga id="btnBack" en tu HTML)
   const btnBack = document.getElementById("btnBack");
   if (btnBack) {
     btnBack.addEventListener("click", () => {
@@ -97,24 +160,15 @@ document.addEventListener("DOMContentLoaded", () => {
   actualizarCI();
 
   // Proveedor servicio -> mostrar "proveedor solicitante" SOLO si OTROS
-  // Requiere en HTML:
-  //   select id="proveedorServicio"
-  //   div id="proveedorSolicitanteGroup" con class "hidden"
-  //   input id="proveedorSolicitante"
   const proveedorServicio = document.getElementById("proveedorServicio");
   const proveedorSolicitanteGroup = document.getElementById("proveedorSolicitanteGroup");
   const proveedorSolicitante = document.getElementById("proveedorSolicitante");
 
   function actualizarProveedorServicio() {
     const esOtros = proveedorServicio?.value === "OTROS";
-
-    // mostrar/ocultar bloque
     setHidden(proveedorSolicitanteGroup, !esOtros);
 
-    // requerido solo si es OTROS
     if (proveedorSolicitante) proveedorSolicitante.required = esOtros;
-
-    // si cambia a NO-OTROS, limpiar
     if (!esOtros && proveedorSolicitante) proveedorSolicitante.value = "";
   }
   proveedorServicio?.addEventListener("change", actualizarProveedorServicio);
@@ -124,7 +178,6 @@ document.addEventListener("DOMContentLoaded", () => {
      SECCIÓN 4: CERTIFICACIÓN DE TAREAS
   ------------------------------------------------------------ */
 
-  // Ventana de cambio -> si NO: mostrar fechas + nota
   const ventanaCambio = document.getElementById("ventanaCambio");
   const fechasActividades = document.getElementById("fechasActividades");
   const notaVentanaCambio = document.getElementById("notaVentanaCambio");
@@ -137,7 +190,6 @@ document.addEventListener("DOMContentLoaded", () => {
   ventanaCambio?.addEventListener("change", actualizarVentanaCambio);
   actualizarVentanaCambio();
 
-  // Tiempo implementación -> si NO: mostrar razón + nota
   const tiempoAdecuado = document.getElementById("tiempoAdecuado");
   const razonTiempo = document.getElementById("razonTiempo");
   const notaTiempo = document.getElementById("notaTiempo");
@@ -150,7 +202,6 @@ document.addEventListener("DOMContentLoaded", () => {
   tiempoAdecuado?.addEventListener("change", actualizarTiempoAdecuado);
   actualizarTiempoAdecuado();
 
-  // Grupo resolutor -> si NO: mostrar nota
   const grupoResolutor = document.getElementById("grupoResolutor");
   const notaGrupoResolutor = document.getElementById("notaGrupoResolutor");
 
@@ -161,7 +212,6 @@ document.addEventListener("DOMContentLoaded", () => {
   grupoResolutor?.addEventListener("change", actualizarGrupoResolutor);
   actualizarGrupoResolutor();
 
-  // Aplica Reinicios -> si NO: mostrar razón
   const aplicaReinicios = document.getElementById("aplicaReinicios");
   const razonNoReiniciosGroup = document.getElementById("razonNoReiniciosGroup");
 
@@ -172,7 +222,6 @@ document.addEventListener("DOMContentLoaded", () => {
   aplicaReinicios?.addEventListener("change", actualizarAplicaReinicios);
   actualizarAplicaReinicios();
 
-  // Tiempo Reinicios -> si NO: detalle + notas
   const tiempoReiniciosAdecuado = document.getElementById("tiempoReiniciosAdecuado");
   const detalleTiempoReiniciosGroup = document.getElementById("detalleTiempoReiniciosGroup");
   const notaTiempoReinicios = document.getElementById("notaTiempoReinicios");
@@ -187,7 +236,6 @@ document.addEventListener("DOMContentLoaded", () => {
   tiempoReiniciosAdecuado?.addEventListener("change", actualizarTiempoReinicios);
   actualizarTiempoReinicios();
 
-  // Tiempo Rollback -> si NO: detalle + notas
   const tiempoRollbackAdecuado = document.getElementById("tiempoRollbackAdecuado");
   const detalleTiempoRollbackGroup = document.getElementById("detalleTiempoRollbackGroup");
   const notaTiempoRollback = document.getElementById("notaTiempoRollback");
@@ -202,7 +250,6 @@ document.addEventListener("DOMContentLoaded", () => {
   tiempoRollbackAdecuado?.addEventListener("change", actualizarTiempoRollback);
   actualizarTiempoRollback();
 
-  // Grupos incluidos -> si NO: detalle + nota
   const gruposIncluidos = document.getElementById("gruposIncluidos");
   const detalleGruposFaltantesGroup = document.getElementById("detalleGruposFaltantesGroup");
   const notaGruposFaltantes = document.getElementById("notaGruposFaltantes");
@@ -219,7 +266,6 @@ document.addEventListener("DOMContentLoaded", () => {
      SECCIÓN 5: PERSONAL ASIGNADO
   ------------------------------------------------------------ */
 
-  // Cumple detalle técnico -> mostrar nota SI o NO
   const cumpleDetalleTecnico = document.getElementById("cumpleDetalleTecnico");
   const notaDetalleTecnicoSI = document.getElementById("notaDetalleTecnicoSI");
   const notaDetalleTecnicoNO = document.getElementById("notaDetalleTecnicoNO");
@@ -236,7 +282,6 @@ document.addEventListener("DOMContentLoaded", () => {
      SECCIÓN 6: IMPLEMENTACIÓN
   ------------------------------------------------------------ */
 
-  // Tareas identificadas -> si NO: mostrar bloque de tareas no identificadas
   const implTareasIdentificadas = document.getElementById("implTareasIdentificadas");
   const implTareasNoIdentificadasGroup = document.getElementById("implTareasNoIdentificadasGroup");
 
@@ -247,18 +292,15 @@ document.addEventListener("DOMContentLoaded", () => {
   implTareasIdentificadas?.addEventListener("change", actualizarImplTareasIdentificadas);
   actualizarImplTareasIdentificadas();
 
-  // Notificó dueño -> si SI: pedir nombre (required), si NO: ocultar y limpiar
   const implNotificoDuenoCC = document.getElementById("implNotificoDuenoCC");
   const implNombreDuenoGroup = document.getElementById("implNombreDuenoGroup");
   const implNombreDuenoCC = document.getElementById("implNombreDuenoCC");
 
   function actualizarImplNotificoDueno() {
     const esSi = implNotificoDuenoCC?.value === "SI";
-
     setHidden(implNombreDuenoGroup, !esSi);
 
     if (implNombreDuenoCC) implNombreDuenoCC.required = esSi;
-
     if (!esSi && implNombreDuenoCC) implNombreDuenoCC.value = "";
   }
   implNotificoDuenoCC?.addEventListener("change", actualizarImplNotificoDueno);
@@ -268,7 +310,6 @@ document.addEventListener("DOMContentLoaded", () => {
      SECCIÓN 7: POST IMPLEMENTACIÓN
   ------------------------------------------------------------ */
 
-  // Pruebas funcionales -> si SI: mostrar bloque SI
   const postPruebasFuncionales = document.getElementById("postPruebasFuncionales");
   const postPruebasSIGroup = document.getElementById("postPruebasSIGroup");
 
@@ -279,7 +320,6 @@ document.addEventListener("DOMContentLoaded", () => {
   postPruebasFuncionales?.addEventListener("change", actualizarPostPruebas);
   actualizarPostPruebas();
 
-  // Evidencia pruebas (dentro del bloque SI) -> si NO: mostrar razón
   const postEvidenciaPruebas = document.getElementById("postEvidenciaPruebas");
   const postEvidenciaPruebasNoGroup = document.getElementById("postEvidenciaPruebasNoGroup");
 
@@ -290,7 +330,6 @@ document.addEventListener("DOMContentLoaded", () => {
   postEvidenciaPruebas?.addEventListener("change", actualizarPostEvidenciaPruebas);
   actualizarPostEvidenciaPruebas();
 
-  // Evidencia implementación -> si NO: mostrar recuerde
   const postEvidenciaImplementacion = document.getElementById("postEvidenciaImplementacion");
   const postRecuerdeEvidenciasImpl = document.getElementById("postRecuerdeEvidenciasImpl");
 
@@ -301,7 +340,6 @@ document.addEventListener("DOMContentLoaded", () => {
   postEvidenciaImplementacion?.addEventListener("change", actualizarPostEvidImpl);
   actualizarPostEvidImpl();
 
-  // Fase de cierre -> si NO: mostrar acción
   const postFaseCierre = document.getElementById("postFaseCierre");
   const postAccionNoCierre = document.getElementById("postAccionNoCierre");
 
@@ -313,12 +351,138 @@ document.addEventListener("DOMContentLoaded", () => {
   actualizarPostCierre();
 
   /* ------------------------------------------------------------
-     Submit (ejemplo)
+     Submit -> Enviar a Power Automate
   ------------------------------------------------------------ */
   const form = document.getElementById("cambiosForm");
-  form?.addEventListener("submit", (e) => {
+  form?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    alert("Checklist enviado correctamente ✅");
+
+    // Leer todo el formulario (incluye arrays [])
+    const flat = formToObject(form);
+
+    // Construir payload estructurado
+    const payload = {
+      submittedAt: new Date().toISOString(),
+      source: "github-pages",
+
+      ultimatix: flat.ultimatix || "",
+      nombresCompletos: flat.nombresCompletos || "",
+      correoCorporativo: flat.correoCorporativo || "",
+
+      numeroCambio: flat.numeroCambio || "",
+      entorno: flat.entorno || "",
+      ccTest: flat.ccTest || "",
+      ciCorrecto: flat.ciCorrecto || "",
+      detalleCI: flat.detalleCI || "",
+      ciCritico: flat.ciCritico || "",
+      proveedorServicio: flat.proveedorServicio || "",
+      proveedorSolicitante: flat.proveedorSolicitante || "",
+      formatoTCS: flat.formatoTCS || "",
+      descripcion: flat.descripcion || "",
+
+      fechaInicio: toISO(flat.fechaInicio || ""),
+      fechaFin: toISO(flat.fechaFin || ""),
+
+      ventanaCambio: flat.ventanaCambio || "",
+      fechaInicioActividad: toISO(flat.fechaInicioActividad || ""),
+      fechaFinActividad: toISO(flat.fechaFinActividad || ""),
+      tiempoAdecuado: flat.tiempoAdecuado || "",
+      detalleRazon: flat.detalleRazon || "",
+      grupoResolutor: flat.grupoResolutor || "",
+
+      aplicaReinicios: flat.aplicaReinicios || "",
+      razonNoReinicios: flat.razonNoReinicios || "",
+      tiempoReiniciosAdecuado: flat.tiempoReiniciosAdecuado || "",
+      tiempoNecesarioReinicios: flat.tiempoNecesarioReinicios || "",
+      tiempoRollbackAdecuado: flat.tiempoRollbackAdecuado || "",
+      tiempoNecesarioRollback: flat.tiempoNecesarioRollback || "",
+
+      gruposIncluidos: flat.gruposIncluidos || "",
+
+      detalleGruposFaltantes: zipToObjects(
+        flat.faltante_grupo || [],
+        flat.faltante_personal || [],
+        "grupo",
+        "personal"
+      ),
+
+      certificacionTareas: zipToObjects(
+        flat.cert_grupo || [],
+        flat.cert_personal || [],
+        "grupo",
+        "personal"
+      ),
+
+      ejecucionTareas: zipToObjects(
+        flat.ejec_grupo || [],
+        flat.ejec_personal || [],
+        "grupo",
+        "personal"
+      ),
+
+      cumpleDetalleTecnico: flat.cumpleDetalleTecnico || "",
+
+      implTeamsSala: flat.implTeamsSala || "",
+      implLineaBase: flat.implLineaBase || "",
+      lineaBase: zipItemsDetails(
+        flat.lb_item || [],
+        flat.lb_detalle || [],
+        "item",
+        "detalle"
+      ),
+      implEvidenciaLineaBase: flat.implEvidenciaLineaBase || "",
+      implTareasIdentificadas: flat.implTareasIdentificadas || "",
+
+      implTareasNoIdentificadas: zipToObjects(
+        flat.impl_grupo || [],
+        flat.impl_actividad || [],
+        "grupo",
+        "actividad"
+      ),
+
+      implNotificoDuenoCC: flat.implNotificoDuenoCC || "",
+      implNombreDuenoCC: flat.implNombreDuenoCC || "",
+
+      postSaludComponentes: flat.postSaludComponentes || "",
+      postSalud: zipItemsDetails(
+        flat.post_item || [],
+        flat.post_detalle || [],
+        "item",
+        "detalle"
+      ),
+
+      postPruebasFuncionales: flat.postPruebasFuncionales || "",
+      postDetallePruebas: flat.postDetallePruebas || "",
+      postNombreQA: flat.postNombreQA || "",
+      postEvidenciaPruebas: flat.postEvidenciaPruebas || "",
+      postRazonNoPruebas: flat.postRazonNoPruebas || "",
+
+      postEvidenciaImplementacion: flat.postEvidenciaImplementacion || "",
+      postEvidenciasCierre: flat.postEvidenciasCierre || "",
+      postFaseCierre: flat.postFaseCierre || ""
+    };
+
+    try {
+      const res = await fetch(FLOW_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        throw new Error(`HTTP ${res.status} ${text}`);
+      }
+
+      // Si tu Response devuelve JSON
+      await res.json().catch(() => ({}));
+
+      alert("Checklist enviado correctamente ✅");
+      form.reset();
+    } catch (err) {
+      console.error(err);
+      alert("❌ Error enviando el checklist. Revisa la URL del Flow/permisos.");
+    }
   });
 
   // Ya terminó la inicialización. A partir de aquí, setHidden() puede abrir acordeones.
@@ -327,7 +491,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* ============================================================
    3) Repeatables: Agregar / Eliminar filas (delegación)
-   - Un solo listener para todo el documento
 ============================================================ */
 document.addEventListener("click", (e) => {
   const target = e.target;
@@ -337,7 +500,6 @@ document.addEventListener("click", (e) => {
     const container = target.closest(".repeatable");
     if (!container) return;
 
-    // Primera fila como “plantilla” para saber los names
     const firstRow = container.querySelector(".row-grid.row");
     if (!firstRow) return;
 
@@ -348,11 +510,8 @@ document.addEventListener("click", (e) => {
     const namePersonal = inputs[1].name;
 
     const row = createRow(nameGrupo, namePersonal);
-
-    // Insertar antes del botón "Agregar fila"
     container.insertBefore(row, target);
 
-    // Abrir acordeón padre para que el usuario lo vea
     openParentAccordion(container);
   }
 
@@ -364,9 +523,7 @@ document.addEventListener("click", (e) => {
     const parent = row.parentElement;
     const rows = parent.querySelectorAll(".row-grid.row");
 
-    // No permitir borrar la última fila (opcional)
     if (rows.length <= 1) return;
-
     row.remove();
   }
 });
